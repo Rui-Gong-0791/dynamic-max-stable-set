@@ -1,0 +1,35 @@
+name: Reproduction checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.11.3'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned dependencies
+        run: |
+          julia --project=. -e 'using Pkg; Pkg.instantiate()'
+          python -m pip install -r requirements.txt
+      - name: Mathematical and input reproduction tests
+        run: julia --project=. test/runtests.jl
+      - name: Verify published tables
+        run: python scripts/verify_results.py
+      - name: Run all policies on a small shared sample
+        run: julia --project=. scripts/run_experiments.jl --suite smoke --workers 2
+      - name: Check generated summaries and redraw figures
+        run: |
+          python scripts/verify_results.py --directory runs/smoke
+          python scripts/make_figures.py --input results/reference/class_summary.csv --output runs/figures
