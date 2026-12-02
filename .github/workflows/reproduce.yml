@@ -33,3 +33,38 @@ jobs:
         run: |
           python scripts/verify_results.py --directory runs/smoke
           python scripts/make_figures.py --input results/reference/class_summary.csv --output runs/figures
+  singleton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.11.3'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned dependencies
+        run: |
+          julia --project=singleton --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+          python -m pip install -r requirements.txt
+      - name: Check singleton mathematics and summary validation
+        run: |
+          julia --project=singleton --startup-file=no singleton/test/runtests.jl
+          python -m unittest discover -s singleton/test -p 'test_*.py'
+      - name: Recover every saved input and verify reference results
+        run: |
+          julia --project=singleton --startup-file=no singleton/test/verify_saved_inputs.jl
+          python singleton/scripts/verify_release.py
+      - name: Run all policies on a small mixed sample
+        run: >-
+          julia --project=singleton --startup-file=no singleton/scripts/run_study.jl
+          --suite pilot --workers 2 --replications 20
+          --ids 8_12_1_dense_short_uniform01_uniform,8_12_1_sparse_short_uniform01_uniform,8_12_1_dense_long_uniform01_uniform,8_12_1_sparse_long_uniform01_uniform
+          --output singleton/runs/smoke
+      - name: Redraw singleton figures and regenerate the reward table
+        run: |
+          python singleton/scripts/plot_singletons.py --directory singleton/results/reference --output singleton/runs/figures
+          python singleton/scripts/make_table.py --directory singleton/results/reference --output singleton/runs/tables

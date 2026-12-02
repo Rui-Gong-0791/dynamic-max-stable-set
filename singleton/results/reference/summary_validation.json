@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE",
+  "input_case_count": 1080,
+  "expected_full_case_count": 1080,
+  "missing_full_cases": 0,
+  "case_counts_by_nominal_percent": {
+    "0": 360,
+    "20": 360,
+    "40": 360
+  },
+  "matched_base_instances_used": 360,
+  "matched_case_count_used": 1080,
+  "unmatched_cases_excluded": 0,
+  "imported_reference_cases": 360,
+  "input_policy_replications_including_reference": 6480000,
+  "new_policy_replications": 4320000,
+  "normalization": "Ratio of raw class means, then equal weighting of matched classes",
+  "mcse_scope": "Monte Carlo error conditional on fixed supplied instances",
+  "cross_treatment_uncertainty": "Not computed: reference release has no cross-treatment replication covariances",
+  "class_rows": 108,
+  "paired_comparisons": 1620,
+  "paper_table_rows": 6,
+  "baseline_preserved": true,
+  "average_gaps": {
+    "DSRSE_0": {
+      "weight": 3.059991007500568,
+      "ratio": 5.822483460033932,
+      "adaptive": 9.489886152266957
+    },
+    "DSRSE_20": {
+      "weight": 2.846108302645531,
+      "ratio": 5.842004106831877,
+      "adaptive": 6.87423750013422
+    },
+    "DSRSE_40": {
+      "weight": 1.9997928856445546,
+      "ratio": 4.211689194577745,
+      "adaptive": 5.394621425704614
+    },
+    "CDSRSE_0": {
+      "weight": 12.595277566195389,
+      "ratio": 17.831680803430434,
+      "adaptive": 9.80757861869106
+    },
+    "CDSRSE_20": {
+      "weight": 24.786058725319208,
+      "ratio": 21.78893878945364,
+      "adaptive": 21.516347042316944
+    },
+    "CDSRSE_40": {
+      "weight": 33.432231696234425,
+      "ratio": 28.497742452494656,
+      "adaptive": 31.8307150012602
+    }
+  },
+  "input_sha256": {
+    "instance_summary.csv": "a08563ffeb9e11c4dce273d249e3eb579faf6bdbae011558cae1445ee5f5da2e",
+    "instance_moments.csv": "2eda60aeb9ed541365baf91c27aed11c68e67a312588a75f25ab3719cdec4d9b"
+  }
+}

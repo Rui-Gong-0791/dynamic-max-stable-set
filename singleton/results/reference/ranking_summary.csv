@@ -1,0 +1,7 @@
+system,nominal_percent,classes,weight_higher,tied,ratio_higher,changed_vs_zero_percent,tie_tolerance
+DSRSE,0,36,34,0,2,0,1e-12
+CDSRSE,0,36,32,0,4,0,1e-12
+DSRSE,20,36,35,0,1,1,1e-12
+CDSRSE,20,36,8,0,28,24,1e-12
+DSRSE,40,36,34,0,2,2,1e-12
+CDSRSE,40,36,9,0,27,23,1e-12

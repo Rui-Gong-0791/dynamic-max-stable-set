@@ -1,0 +1,4 @@
+policy,classes,mean_signed_gap_percent,mean_absolute_gap_percent
+cdsrse_ratio,36,-14.505142864540618,14.505142864540618
+cdsrse_weight,36,-9.045276290275034,9.045276290275034
+cdsrse_adaptive,36,-6.129503725375743,6.129503725375743

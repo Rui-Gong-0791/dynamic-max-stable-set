@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Singleton sensitivity. Entries give estimated expected rewards, averaged equally over the 36 classes. Policy entries include the average absolute percentage gap from the simulated expected stability number in parentheses. Gaps are computed within each class before averaging. Singleton proportions are nominal targets with rounded task counts.}
+\label{tab:singleton-sensitivity}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\hline
+Model & Singletons & Benchmark & Weight & Ratio & Adaptive LP \\
+\hline
+DSRSE & 0\% & 2.220 & 2.140 (3.06\%) & 2.092 (5.82\%) & 2.007 (9.49\%) \\
+DSRSE & 20\% & 2.744 & 2.653 (2.85\%) & 2.585 (5.84\%) & 2.554 (6.87\%) \\
+DSRSE & 40\% & 3.364 & 3.287 (2.00\%) & 3.233 (4.21\%) & 3.189 (5.39\%) \\
+\hline
+CDSRSE & 0\% & 2.220 & 1.922 (12.60\%) & 1.818 (17.83\%) & 1.992 (9.81\%) \\
+CDSRSE & 20\% & 2.744 & 1.979 (24.79\%) & 2.086 (21.79\%) & 2.083 (21.52\%) \\
+CDSRSE & 40\% & 3.364 & 2.065 (33.43\%) & 2.268 (28.50\%) & 2.138 (31.83\%) \\
+\hline
+\end{tabular}
+\end{table}
